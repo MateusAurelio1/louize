@@ -1,0 +1,218 @@
+/* ── Variables ── */
+:root {
+  --bg:        #050810;
+  --surface:   #0b0f1e;
+  --gold:      #c9a96e;
+  --gold-lt:   #e8d5a3;
+  --gold-dk:   #7a5c2e;
+  --white:     #f5f0e8;
+  --muted:     rgba(245,240,232,0.45);
+  --glow:      rgba(201,169,110,0.18);
+  --radius:    6px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Canvas ── */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Container ── */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex: 1;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+}
+
+/* ── Glow ring behind title ── */
+.glow-ring {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1);   opacity: 0.7; }
+  50%       { transform: scale(1.1); opacity: 1;   }
+}
+
+/* ── Name ── */
+.name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold-lt);
+  text-shadow:
+    0 0 30px rgba(201,169,110,0.55),
+    0 0 80px rgba(201,169,110,0.25);
+  animation: fade-down 1.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  animation: fade-up 1.4s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Button ── */
+.reveal-btn {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-lt);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.4rem;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  animation: fade-up 1.6s 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.reveal-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+  box-shadow: 0 0 32px rgba(201,169,110,0.5);
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.reveal-btn:hover .btn-shine { left: 135%; }
+
+/* ── Message ── */
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  pointer-events: none;
+}
+
+.message.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.message-line {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--white);
+  letter-spacing: 0.06em;
+}
+
+.message-highlight {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5.5vw, 3rem);
+  font-weight: 600;
+  color: var(--gold-lt);
+  text-shadow:
+    0 0 20px rgba(201,169,110,0.6),
+    0 0 60px rgba(201,169,110,0.3);
+  letter-spacing: 0.12em;
+}
+
+/* ── Footer ── */
+footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1.2rem 2rem;
+  border-top: 1px solid rgba(201,169,110,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  font-family: 'Cinzel', serif;
+  opacity: 0.75;
+  animation: flicker 6s 3s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.75; }
+  48%       { opacity: 0.75; }
+  50%       { opacity: 0.35; }
+  52%       { opacity: 0.75; }
+  90%       { opacity: 0.75; }
+  92%       { opacity: 0.4;  }
+  94%       { opacity: 0.75; }
+}
+
+/* ── Divider line between title and subtitle ── */
+.name::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0.6rem auto 0;
+}
